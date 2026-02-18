@@ -1,16 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { Suggestion } from '../../models/suggestion';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Suggestion } from '../../../models/suggestion';
 
 @Component({
-  selector: 'app-list-suggestion',
+  selector: 'app-suggestion-details',
   standalone: true,
-  imports: [CommonModule, FormsModule],
-  templateUrl: './list-suggestion.component.html',
-  styleUrls: ['./list-suggestion.component.css']
+  imports: [CommonModule, RouterLink],
+  templateUrl: './suggestion-details.component.html',
+  styleUrls: ['./suggestion-details.component.css']
 })
-export class ListSuggestionComponent {
+export class SuggestionDetailsComponent implements OnInit {
+  suggestion: Suggestion | undefined;
+  
+  // Liste des suggestions (normalement viendrait d'un service)
   suggestions: Suggestion[] = [
     {
       id: 1,
@@ -50,29 +53,13 @@ export class ListSuggestionComponent {
     }
   ];
 
-  favorites: Suggestion[] = [];
-  searchTerm: string = '';
+  constructor(private route: ActivatedRoute) {}
 
-  get filteredSuggestions(): Suggestion[] {
-    if (!this.searchTerm) {
-      return this.suggestions;
-    }
-    return this.suggestions.filter(s => 
-      s.title.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-      s.category.toLowerCase().includes(this.searchTerm.toLowerCase())
-    );
-  }
-
-  likeSuggestion(suggestion: Suggestion): void {
-    suggestion.nbLikes++;
-  }
-
-  addToFavorites(suggestion: Suggestion): void {
-    if (!this.favorites.find(f => f.id === suggestion.id)) {
-      this.favorites.push(suggestion);
-      alert(`"${suggestion.title}" ajoutée aux favoris!`);
-    } else {
-      alert('Cette suggestion est déjà dans vos favoris!');
-    }
+  ngOnInit(): void {
+    // Récupérer l'id depuis l'URL avec ActivatedRoute
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    
+    // Trouver la suggestion correspondante
+    this.suggestion = this.suggestions.find(s => s.id === id);
   }
 }
