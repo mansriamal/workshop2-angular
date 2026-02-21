@@ -1,61 +1,58 @@
-<div class="container">
+<div class="list-page">
 
-  <div class="page-header">
-    <h1>📋 Liste des Suggestions</h1>
-    <p>Découvrez et votez pour les meilleures idées</p>
-  </div>
+  <h2>Liste des Suggestions</h2>
+  <p>{{ filteredSuggestions.length }} suggestion(s) trouvée(s)</p>
 
-  <div class="search-bar">
-    <input
-      type="text"
-      [(ngModel)]="searchTerm"
-      placeholder="🔍 Rechercher par titre ou catégorie..."
-      class="search-input"
-    />
-  </div>
+  <!-- Barre de recherche -->
+  <input
+    type="text"
+    [(ngModel)]="searchTerm"
+    placeholder="Rechercher par titre ou catégorie..."
+    class="search-input"
+  />
 
-  <div class="suggestions-grid">
-    <div *ngFor="let suggestion of filteredSuggestions" class="suggestion-card">
+  <!-- Tableau des suggestions -->
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Titre</th>
+        <th>Catégorie</th>
+        <th>Date</th>
+        <th>Statut</th>
+        <th>Likes</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of filteredSuggestions">
+        <td>{{ s.id }}</td>
+        <td>{{ s.title }}</td>
+        <td>{{ s.category }}</td>
+        <td>{{ s.date | date:'dd/MM/yyyy' }}</td>
+        <td>
+          <span class="badge" [ngClass]="s.status">
+            {{ s.status }}
+          </span>
+        </td>
+        <td>{{ s.nbLikes }}</td>
+        <td>
+          <button (click)="likeSuggestion(s)" *ngIf="s.status !== 'refusee'">Like</button>
+          <button (click)="addToFavorites(s)" *ngIf="s.status !== 'refusee'">Favoris</button>
+          <a [routerLink]="['/suggestions', s.id]">Détails</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 
-      <div class="card-header">
-        <h3>{{ suggestion.title }}</h3>
-        <span class="category-badge">{{ suggestion.category }}</span>
-      </div>
+  <!-- Message si aucun résultat -->
+  <p *ngIf="filteredSuggestions.length === 0" class="empty-msg">
+    Aucune suggestion trouvée pour "{{ searchTerm }}"
+  </p>
 
-      <p class="description">{{ suggestion.description }}</p>
-
-      <div class="card-meta">
-        <span class="date">📅 {{ suggestion.date | date:'dd/MM/yyyy' }}</span>
-        <span class="status" [ngClass]="suggestion.status">
-          {{ suggestion.status | uppercase }}
-        </span>
-      </div>
-
-      <div class="card-footer">
-        <span class="likes">❤️ {{ suggestion.nbLikes }} likes</span>
-
-        <div class="actions" *ngIf="suggestion.status !== 'refusee'">
-          <button class="btn-like" (click)="likeSuggestion(suggestion)">
-            👍 Like
-          </button>
-          <button class="btn-favorite" (click)="addToFavorites(suggestion)">
-            ⭐ Favoris
-          </button>
-          <a [routerLink]="['/suggestions', suggestion.id]" class="btn-details">
-            🔍 Détails
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="empty-state" *ngIf="filteredSuggestions.length === 0">
-    <p>😕 Aucune suggestion trouvée pour "{{ searchTerm }}"</p>
-  </div>
-
-  <div class="favorites-count" *ngIf="favorites.length > 0">
-    📌 {{ favorites.length }} suggestion(s) dans vos favoris
-  </div>
+  <!-- Compteur favoris -->
+  <p *ngIf="favorites.length > 0" class="favorites-msg">
+    Vous avez {{ favorites.length }} favori(s).
+  </p>
 
 </div>
