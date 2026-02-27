@@ -24,7 +24,6 @@
   margin-bottom: 25px;
 }
 
-/* Section infos */
 .info-section {
   background-color: #f9f9f9;
   border: 1px solid #eee;
@@ -49,7 +48,7 @@
   min-width: 80px;
 }
 
-/* Badges statut */
+
 .badge {
   padding: 4px 10px;
   border-radius: 4px;
@@ -62,7 +61,7 @@
 .badge.refusee    { background-color: #f8d7da; color: #721c24; }
 .badge.en_attente { background-color: #fff3cd; color: #856404; }
 
-/* Section description */
+
 .description-section {
   margin-bottom: 30px;
 }
@@ -81,7 +80,7 @@
   line-height: 1.7;
 }
 
-/* Bouton retour */
+
 .btn-back {
   display: inline-block;
   background-color: #3f51b5;
@@ -96,7 +95,7 @@
   background-color: #303f9f;
 }
 
-/* Erreur */
+
 .error-msg {
   color: #c62828;
   font-size: 16px;

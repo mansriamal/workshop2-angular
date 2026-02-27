@@ -3,15 +3,14 @@
   <h2>Liste des Suggestions</h2>
   <p>{{ filteredSuggestions.length }} suggestion(s) trouvée(s)</p>
 
-  <!-- Barre de recherche -->
   <input
     type="text"
     [(ngModel)]="searchTerm"
     placeholder="Rechercher par titre ou catégorie..."
     class="search-input"
   />
+<button routerLink="/suggestions/add" class="btn-add">Ajouter suggestion</button>
 
-  <!-- Tableau des suggestions -->
   <table>
     <thead>
       <tr>
@@ -45,12 +44,10 @@
     </tbody>
   </table>
 
-  <!-- Message si aucun résultat -->
   <p *ngIf="filteredSuggestions.length === 0" class="empty-msg">
     Aucune suggestion trouvée pour "{{ searchTerm }}"
   </p>
 
-  <!-- Compteur favoris -->
   <p *ngIf="favorites.length > 0" class="favorites-msg">
     Vous avez {{ favorites.length }} favori(s).
   </p>
