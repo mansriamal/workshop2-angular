@@ -9,7 +9,7 @@
     placeholder="Rechercher par titre ou catégorie..."
     class="search-input"
   />
-<button routerLink="/suggestions/add" class="btn-add">Ajouter suggestion</button>
+  <button routerLink="/suggestions/add" class="btn-add">Ajouter suggestion</button>
 
   <table>
     <thead>
@@ -38,6 +38,7 @@
         <td>
           <button (click)="likeSuggestion(s)" *ngIf="s.status !== 'refusee'">Like</button>
           <button (click)="addToFavorites(s)" *ngIf="s.status !== 'refusee'">Favoris</button>
+          <button (click)="deleteSuggestion(s.id)" class="btn-delete">Supprimer</button>
           <a [routerLink]="['/suggestions', s.id]">Détails</a>
         </td>
       </tr>

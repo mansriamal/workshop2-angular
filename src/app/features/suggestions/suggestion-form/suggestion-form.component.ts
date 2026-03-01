@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
+import { SuggestionService } from '../../../core/Services/suggestion.service';
 
 @Component({
   selector: 'app-suggestion-form',
@@ -13,6 +14,8 @@ import { Router } from '@angular/router';
 export class SuggestionFormComponent implements OnInit {
 
   suggestionForm!: FormGroup;
+  id!: number;
+  isEdit: boolean = false;
 
   categories: string[] = [
     'Infrastructure et bâtiments',
@@ -29,7 +32,9 @@ export class SuggestionFormComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private router: Router
+    private router: Router,
+    private actR: ActivatedRoute,
+    private service: SuggestionService
   ) {}
 
   ngOnInit(): void {
@@ -49,28 +54,37 @@ export class SuggestionFormComponent implements OnInit {
       date: [{ value: new Date().toLocaleDateString('fr-FR'), disabled: true }],
       status: [{ value: 'en attente', disabled: true }]
     });
+
+ const idParam = this.actR.snapshot.params['id'];
+if (idParam) {
+  this.isEdit = true;
+  this.id = Number(idParam);
+  this.service.getSuggestionById(this.id).subscribe((data) => {
+    this.suggestionForm.patchValue(data);
+  });
+}
   }
 
   onSubmit(): void {
     if (this.suggestionForm.valid) {
-      const saved = localStorage.getItem('newSuggestions');
-      const list = saved ? JSON.parse(saved) : [];
-      const lastId = list.length > 0
-        ? Math.max(...list.map((s: any) => s.id))
-        : 4;
-
-      const newSuggestion = {
+      const formData = {
         ...this.suggestionForm.getRawValue(),
-        id: lastId + 1,
         date: new Date(),
         status: 'en attente',
         nbLikes: 0
       };
 
-      list.push(newSuggestion);
-      localStorage.setItem('newSuggestions', JSON.stringify(list));
-
-      this.router.navigate(['/suggestions']);
+      if (this.isEdit) {
+      
+        this.service.updateSuggestion(this.id, formData).subscribe(() => {
+          this.router.navigate(['/suggestions']);
+        });
+      } else {
+        
+        this.service.addSuggestion(formData).subscribe(() => {
+          this.router.navigate(['/suggestions']);
+        });
+      }
     }
   }
 }

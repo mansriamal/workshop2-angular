@@ -56,9 +56,9 @@
       <input type="text" formControlName="status" class="form-control" readonly>
     </div>
 
-    <button type="submit" class="btn-submit" [disabled]="suggestionForm.invalid">
-      Soumettre
-    </button>
+   <button type="submit" class="btn-submit" [disabled]="suggestionForm.invalid">
+  {{ isEdit ? 'Save' : 'Soumettre' }}
+</button>
 
   </form>
 </div>
